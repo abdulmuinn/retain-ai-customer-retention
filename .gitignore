@@ -1,0 +1,17 @@
+# Raw datasets
+data/raw/*.csv
+!data/raw/README.md
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# Generated models
+models/*.joblib
+models/*.pkl
