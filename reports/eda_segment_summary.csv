@@ -1,0 +1,7 @@
+segment,customers,churned_customers,churn_rate,churn_rate_percentage
+All customers,7043,1869,0.2653698707936959,26.54
+Month-to-month,3875,1655,0.4270967741935484,42.71
+Month-to-month + Tenure <= 6,1413,780,0.5520169851380042,55.2
+Month-to-month + Fiber optic,2128,1162,0.5460526315789473,54.61
+Month-to-month + Fiber + Electronic check,1307,789,0.603672532517215,60.37
+Month-to-month + Tenure <= 6 + Fiber,619,459,0.7415185783521809,74.15
