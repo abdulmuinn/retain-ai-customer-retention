@@ -1,0 +1,9 @@
+metric,value
+Customers in validation,1056
+Retention capacity,20%
+Customers contacted,212
+Actual churn customers,280
+Churn customers captured,145
+Recall@20%,51.79%
+Precision@20%,68.40%
+Lift@20%,2.58x
