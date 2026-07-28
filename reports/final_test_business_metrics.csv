@@ -1,0 +1,2 @@
+,test_customers,contacted_customers,actual_churn,captured_churn,recall_at_20,precision_at_20,lift_at_20
+Final Logistic Regression,1057,212,281,145,0.5160142348754448,0.6839622641509434,2.5727690861478547
