@@ -1,0 +1,47 @@
+feature,coefficient,absolute_coefficient,direction
+tenure,-1.3624776336192972,1.3624776336192972,Pushes toward no churn
+Contract_Two year,-0.7430701023584579,0.7430701023584579,Pushes toward no churn
+TotalCharges,0.6476059412253959,0.6476059412253959,Pushes toward churn
+Contract_Month-to-month,0.6106782990180989,0.6106782990180989,Pushes toward churn
+InternetService_DSL,-0.5479522479719254,0.5479522479719254,Pushes toward no churn
+InternetService_Fiber optic,0.5196981244966099,0.5196981244966099,Pushes toward churn
+MonthlyCharges,-0.3529376748110011,0.3529376748110011,Pushes toward no churn
+PaperlessBilling_No,-0.3168420076512108,0.3168420076512108,Pushes toward no churn
+MultipleLines_No,-0.2719687545563537,0.2719687545563537,Pushes toward no churn
+DeviceProtection_No internet service,-0.2442592603813145,0.2442592603813145,Pushes toward no churn
+InternetService_No,-0.2442592603813145,0.2442592603813145,Pushes toward no churn
+OnlineSecurity_No internet service,-0.2442592603813145,0.2442592603813145,Pushes toward no churn
+TechSupport_No internet service,-0.2442592603813145,0.2442592603813145,Pushes toward no churn
+StreamingTV_No internet service,-0.2442592603813145,0.2442592603813145,Pushes toward no churn
+OnlineBackup_No internet service,-0.2442592603813145,0.2442592603813145,Pushes toward no churn
+StreamingMovies_No internet service,-0.2442592603813145,0.2442592603813145,Pushes toward no churn
+SeniorCitizen_0,-0.2230771799631023,0.2230771799631023,Pushes toward no churn
+PhoneService_Yes,-0.21775865529891464,0.21775865529891464,Pushes toward no churn
+PaymentMethod_Credit card (automatic),-0.20753666551763042,0.20753666551763042,Pushes toward no churn
+Dependents_Yes,-0.20519014946843986,0.20519014946843986,Pushes toward no churn
+StreamingMovies_No,-0.18411273443575546,0.18411273443575546,Pushes toward no churn
+OnlineSecurity_Yes,-0.18358634668298135,0.18358634668298135,Pushes toward no churn
+StreamingTV_No,-0.1804380971339095,0.1804380971339095,Pushes toward no churn
+PaymentMethod_Electronic check,0.1709488043405664,0.1709488043405664,Pushes toward churn
+TechSupport_Yes,-0.16849214444819388,0.16849214444819388,Pushes toward no churn
+StreamingMovies_Yes,0.15585861096042888,0.15585861096042888,Pushes toward churn
+OnlineSecurity_No,0.15533222320765996,0.15533222320765996,Pushes toward churn
+StreamingTV_Yes,0.15218397365859207,0.15218397365859207,Pushes toward churn
+Partner_Yes,-0.1477826560642103,0.1477826560642103,Pushes toward no churn
+TechSupport_No,0.1402380209728576,0.1402380209728576,Pushes toward churn
+Contract_One year,-0.14012158051629076,0.14012158051629076,Pushes toward no churn
+gender_Female,-0.13870019492595673,0.13870019492595673,Pushes toward no churn
+gender_Male,-0.13381318893068547,0.13381318893068547,Pushes toward no churn
+Partner_No,-0.1247307277924275,0.1247307277924275,Pushes toward no churn
+PaymentMethod_Mailed check,-0.11984698520598698,0.11984698520598698,Pushes toward no churn
+PaymentMethod_Bank transfer (automatic),-0.11607853747359623,0.11607853747359623,Pushes toward no churn
+Dependents_No,-0.06732323438820095,0.06732323438820095,Pushes toward no churn
+PhoneService_No,-0.0547547285577187,0.0547547285577187,Pushes toward no churn
+MultipleLines_No phone service,-0.0547547285577187,0.0547547285577187,Pushes toward no churn
+MultipleLines_Yes,0.054210099257424496,0.054210099257424496,Pushes toward churn
+OnlineBackup_Yes,-0.053996576183885314,0.053996576183885314,Pushes toward no churn
+SeniorCitizen_1,-0.049436203893535216,0.049436203893535216,Pushes toward no churn
+PaperlessBilling_Yes,0.04432862379460192,0.04432862379460192,Pushes toward churn
+DeviceProtection_Yes,-0.032279435896365685,0.032279435896365685,Pushes toward no churn
+OnlineBackup_No,0.02574245270855316,0.02574245270855316,Pushes toward churn
+DeviceProtection_No,0.004025312421037959,0.004025312421037959,Pushes toward churn
