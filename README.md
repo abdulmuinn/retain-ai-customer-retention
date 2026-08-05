@@ -1,0 +1,583 @@
+# RetainAI — Customer Churn Prediction and Retention Prioritization
+
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
+![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)
+![Docker](https://img.shields.io/badge/Deployment-Docker-2496ED)
+![Tests](https://img.shields.io/badge/Tests-10%20Passed-brightgreen)
+
+RetainAI is an end-to-end machine learning system that predicts customer
+churn risk and helps retention teams prioritize the customers who should
+be contacted first.
+
+The project goes beyond model training by delivering a complete
+production-oriented workflow:
+
+- Reproducible machine learning pipeline
+- Business-oriented model evaluation
+- Individual and batch customer scoring
+- Input validation
+- Model explainability
+- FastAPI prediction service
+- Streamlit dashboard
+- Automated tests
+- Dockerized multi-service deployment
+
+---
+
+## Business Problem
+
+A subscription-based company wants to reduce customer churn.
+
+The retention team cannot contact every customer. Its operational
+capacity is limited to approximately **20% of customers per month**.
+
+Therefore, the primary business question is:
+
+> Which 20% of customers should be prioritized to capture as many
+> potential churners as possible?
+
+The system ranks customers by churn probability and identifies the
+highest-risk 20% as the retention priority group.
+
+---
+
+## Business Value
+
+Traditional classification metrics alone do not directly answer the
+retention team's operational problem.
+
+RetainAI therefore evaluates the model using business-oriented ranking
+metrics:
+
+- **Recall@20%** — percentage of all churn customers captured in the
+  highest-risk 20%
+- **Precision@20%** — percentage of contacted customers who actually churn
+- **Lift@20%** — concentration of churn in the priority group compared with
+  the overall customer population
+
+### Final Test Results
+
+| Metric | Result |
+|---|---:|
+| Test customers | 1,057 |
+| Customers contacted | 212 |
+| Actual churn customers | 281 |
+| Churn customers captured | 145 |
+| Recall@20% | **51.60%** |
+| Precision@20% | **68.40%** |
+| Lift@20% | **2.57×** |
+
+With only 20% of customers contacted, the model captures approximately
+51.6% of all customers who actually churn.
+
+The selected group is approximately 2.57 times more concentrated with
+churn customers than the general population.
+
+---
+
+## Final Model Performance
+
+The champion model is a Scikit-learn Logistic Regression pipeline.
+
+| Metric | Final Test Score |
+|---|---:|
+| Accuracy | 80.70% |
+| Precision | 67.58% |
+| Recall | 52.67% |
+| F1-score | 59.20% |
+| ROC-AUC | **84.49%** |
+| Average Precision | **65.74%** |
+
+Accuracy is not used as the primary decision metric because the target
+classes are imbalanced and the business operates under a limited contact
+capacity.
+
+---
+
+## Model Selection
+
+Three algorithms were compared using the same training and validation
+splits.
+
+| Model | ROC-AUC | Recall@20% | Precision@20% | Lift@20% |
+|---|---:|---:|---:|---:|
+| **Logistic Regression** | **0.8453** | **51.79%** | **68.40%** | **2.58×** |
+| LightGBM | 0.8359 | 48.57% | 64.15% | 2.42× |
+| Random Forest | 0.8210 | 46.43% | 61.32% | 2.31× |
+
+Logistic Regression was selected because it:
+
+- Produced the strongest business-oriented metrics
+- Had the highest validation ROC-AUC
+- Trained faster than the tree-based alternatives
+- Was easier to explain and maintain
+- Did not require additional complexity to outperform the baseline
+
+Hyperparameter tuning was also performed using five-fold stratified
+cross-validation. The tuned model did not improve the validation business
+metrics, so the simpler baseline configuration was retained.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    U[User] --> S[Streamlit Dashboard]
+
+    S -->|HTTP Request| A[FastAPI Service]
+
+    A --> V[Input Validation Layer]
+
+    V --> P[Prediction Service]
+
+    P --> M[Scikit-learn Pipeline]
+
+    M --> R[Logistic Regression]
+
+    R --> O[Churn Probability]
+
+    O --> S
+```
+
+### Docker Architecture
+
+```mermaid
+flowchart LR
+    B[Browser] -->|localhost:8501| D[Streamlit Container]
+
+    D -->|http://api:8000| A[FastAPI Container]
+
+    A --> P[Validation and Prediction Layer]
+
+    P --> M[Model Artifact]
+```
+
+Docker Compose creates an internal network where the Streamlit dashboard
+communicates with the FastAPI service through the service hostname
+`api`.
+
+---
+
+## Application Features
+
+### Individual Prediction
+
+Users can enter one customer profile and receive:
+
+- Churn probability
+- Churn classification
+- Decision threshold
+- Suggested retention actions
+
+### Batch Scoring
+
+Users can upload a CSV file and receive:
+
+- Churn probability for every customer
+- Predicted churn label
+- Top 20% retention priority
+- Downloadable scoring results
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Check API and model availability |
+| GET | `/model-info` | Display model metadata |
+| POST | `/predict` | Score one customer |
+| POST | `/predict-batch` | Score multiple customers |
+| GET | `/docs` | Interactive Swagger documentation |
+
+---
+
+## Model Explainability
+
+Explainability is implemented at three levels.
+
+### Global Coefficients
+
+Logistic Regression coefficients show which transformed features push
+the model toward churn or no churn.
+
+Examples of features associated with a higher churn score include:
+
+- Month-to-month contract
+- Fiber optic internet
+- Electronic check payment
+- No online security
+- No technical support
+
+Longer tenure and two-year contracts generally push predictions toward
+no churn.
+
+### Permutation Importance
+
+Permutation importance measures how much ROC-AUC decreases when an
+original feature is randomly shuffled.
+
+The most important original features were:
+
+1. Tenure
+2. Contract
+3. Internet service
+4. Total charges
+5. Monthly charges
+
+![Permutation Feature Importance](reports/figures/permutation_feature_importance.png)
+
+### Individual Explanation
+
+For an individual customer, feature contributions are calculated on the
+Logistic Regression log-odds scale.
+
+![Individual Customer Explanation](reports/figures/individual_customer_explanation.png)
+
+Explainability describes how the model produces a prediction. It does not
+prove that a feature causes customer churn.
+
+---
+
+## Final Confusion Matrix
+
+![Final Test Confusion Matrix](reports/figures/final_test_confusion_matrix.png)
+
+At the default classification threshold of 0.50:
+
+- True negatives: 705
+- False positives: 71
+- False negatives: 133
+- True positives: 148
+
+The Top 20% strategy uses probability ranking rather than the default
+classification threshold, which is why its captured-churn count differs
+from the confusion matrix.
+
+---
+
+## Technology Stack
+
+### Machine Learning
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- LightGBM
+- Joblib
+- Jupyter Notebook
+
+### Backend
+
+- FastAPI
+- Pydantic
+- Uvicorn
+
+### Frontend
+
+- Streamlit
+- HTTPX
+
+### Deployment and Quality
+
+- Docker
+- Docker Compose
+- Pytest
+- Health checks
+- Runtime-specific dependency files
+
+---
+
+## Quick Start with Docker
+
+### Prerequisites
+
+Install:
+
+- Git
+- Docker Desktop
+- Docker Compose
+
+The trained model artifact must exist at:
+
+```text
+models/retainai_logistic_regression.joblib
+```
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/abdulmuinn/retain-ai-customer-retention.git
+cd retain-ai-customer-retention
+```
+
+### 2. Add the model artifact
+
+Place the trained model file at:
+
+```text
+models/retainai_logistic_regression.joblib
+```
+
+### 3. Build and run the application
+
+```bash
+docker compose up -d --build
+```
+
+### 4. Check service status
+
+```bash
+docker compose ps
+```
+
+Both services should report a healthy status.
+
+### 5. Open the applications
+
+| Service | Address |
+|---|---|
+| Streamlit dashboard | `http://localhost:8501` |
+| FastAPI health check | `http://localhost:8000/health` |
+| Swagger API documentation | `http://localhost:8000/docs` |
+
+### 6. Stop the application
+
+```bash
+docker compose down
+```
+
+---
+
+## Running Without Docker
+
+### 1. Create an environment
+
+```bash
+conda create --name retain-ai python=3.11 -y
+conda activate retain-ai
+```
+
+### 2. Install dependencies
+
+```bash
+python -m pip install -r requirements-api.txt
+python -m pip install -r requirements-dashboard.txt
+python -m pip install pytest
+```
+
+### 3. Start FastAPI
+
+```bash
+python -m uvicorn src.api.main:app --reload
+```
+
+### 4. Start Streamlit in another terminal
+
+```bash
+python -m streamlit run app/streamlit_app.py
+```
+
+---
+
+## Running the Tests
+
+```bash
+python -m pytest -q
+```
+
+Expected result:
+
+```text
+10 passed
+```
+
+The automated tests cover:
+
+- Prediction service output
+- Missing input features
+- Invalid thresholds
+- Business consistency validation
+- API health endpoint
+- Model information endpoint
+- Individual prediction
+- Batch prediction
+- Invalid API input
+- Unknown input fields
+
+---
+
+## Dataset
+
+The project uses the **IBM Telco Customer Churn** dataset.
+
+Expected filename:
+
+```text
+data/raw/telco_customer_churn.csv
+```
+
+Dataset characteristics:
+
+- 7,043 customer records
+- 21 original columns
+- Binary target: `Churn`
+- Customer demographics
+- Subscription services
+- Contract information
+- Billing and payment information
+
+The raw dataset is not modified directly. Intermediate and processed data
+should be stored separately.
+
+See:
+
+- [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md)
+- [`data/raw/README.md`](data/raw/README.md)
+
+---
+
+## Reproducing the Machine Learning Workflow
+
+Place the dataset at:
+
+```text
+data/raw/telco_customer_churn.csv
+```
+
+Run the notebooks in order:
+
+```text
+01_data_understanding.ipynb
+02_exploratory_analysis.ipynb
+03_baseline_model.ipynb
+04_model_experiments.ipynb
+05_champion_model_tuning.ipynb
+06_final_model_evaluation.ipynb
+07_model_explainability.ipynb
+```
+
+The final model artifact is generated by:
+
+```text
+06_final_model_evaluation.ipynb
+```
+
+and saved to:
+
+```text
+models/retainai_logistic_regression.joblib
+```
+
+---
+
+## Project Structure
+
+```text
+retain-ai-customer-retention/
+├── app/
+│   ├── api_client.py
+│   └── streamlit_app.py
+├── data/
+│   ├── interim/
+│   ├── processed/
+│   └── raw/
+├── docker/
+│   ├── Dockerfile.api
+│   └── Dockerfile.streamlit
+├── models/
+│   └── retainai_logistic_regression.joblib
+├── notebooks/
+│   ├── 01_data_understanding.ipynb
+│   ├── 02_exploratory_analysis.ipynb
+│   ├── 03_baseline_model.ipynb
+│   ├── 04_model_experiments.ipynb
+│   ├── 05_champion_model_tuning.ipynb
+│   ├── 06_final_model_evaluation.ipynb
+│   └── 07_model_explainability.ipynb
+├── reports/
+│   ├── figures/
+│   └── *.csv
+├── scripts/
+│   └── export_runtime_requirements.py
+├── src/
+│   ├── api/
+│   │   ├── main.py
+│   │   └── schemas.py
+│   ├── features/
+│   │   └── customer_schema.py
+│   ├── models/
+│   │   └── predict.py
+│   └── config.py
+├── tests/
+│   ├── test_api.py
+│   └── test_predict.py
+├── compose.yaml
+├── requirements-api.txt
+├── requirements-dashboard.txt
+└── README.md
+```
+
+---
+
+## Important Limitations
+
+This project is a portfolio-grade implementation and has several
+limitations that must be considered before real business deployment.
+
+- The dataset is a public benchmark dataset, not live company data.
+- Churn definitions may differ between businesses.
+- Customer lifetime value is not included.
+- Retention offer cost is not included.
+- Retention campaign success rate is unknown.
+- Predictions indicate statistical relationships, not causality.
+- Model calibration and probability monitoring should be evaluated.
+- Data drift and model drift monitoring are not implemented.
+- Fairness analysis requires further development.
+- Business recommendations are rule-based and should be validated through
+  controlled experiments.
+
+Before production deployment, the business should define:
+
+- Cost of each retention offer
+- Expected customer lifetime value
+- Retention campaign conversion rate
+- Operational definition of churn
+- Acceptable false-positive and false-negative costs
+
+---
+
+## Roadmap
+
+- [x] Data understanding and quality audit
+- [x] Exploratory data analysis
+- [x] Reproducible preprocessing pipeline
+- [x] Model comparison
+- [x] Business-oriented evaluation
+- [x] Model tuning
+- [x] Final test evaluation
+- [x] Global and local explainability
+- [x] Reusable prediction service
+- [x] FastAPI endpoints
+- [x] Streamlit dashboard
+- [x] Automated tests
+- [x] Docker Compose deployment
+- [ ] Publish model artifact through GitHub Releases or model registry
+- [ ] Add GitHub Actions CI
+- [ ] Deploy the application to a cloud platform
+- [ ] Add logging and monitoring
+- [ ] Add data-drift detection
+- [ ] Add model-version tracking
+
+---
+
+## Author
+
+**Abdul Muin**
+
+Machine Learning and AI Engineer focused on transforming data into
+deployable, business-oriented machine learning systems.
+
+GitHub: [abdulmuinn](https://github.com/abdulmuinn)
