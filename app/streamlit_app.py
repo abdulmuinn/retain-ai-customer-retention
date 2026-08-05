@@ -310,7 +310,7 @@ with single_tab:
     predict_button = st.button(
         "Predict churn risk",
         type="primary",
-        use_container_width=True,
+        width="stretch",
     )
 
     if predict_button:
@@ -441,7 +441,7 @@ with batch_tab:
 
         st.dataframe(
             uploaded_df.head(10),
-            use_container_width=True,
+            width="stretch",
         )
 
         if st.button(
@@ -466,7 +466,7 @@ with batch_tab:
                 
                 # Membersihkan spasi pada kolom teks
                 text_columns = feature_df.select_dtypes(
-                    include="object"
+                    include=["object", "str"]
                 ).columns
                 
                 for column in text_columns:
@@ -596,7 +596,7 @@ with batch_tab:
 
                 st.dataframe(
                     result_df.head(50),
-                    use_container_width=True,
+                    width="stretch",
                 )
 
                 csv_result = result_df.to_csv(

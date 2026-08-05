@@ -1,0 +1,41 @@
+# Version control dan editor
+.git
+.github
+.vscode
+.idea
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebook dan eksperimen
+notebooks/
+.ipynb_checkpoints/
+
+# Dataset dan laporan tidak diperlukan saat serving
+data/
+reports/
+
+# Testing tidak diperlukan di runtime image
+tests/
+
+# Local environments
+venv/
+.venv/
+env/
+.env
+.env.*
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs dan file sementara
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
