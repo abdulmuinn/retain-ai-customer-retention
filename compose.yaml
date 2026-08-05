@@ -6,6 +6,10 @@ services:
       context: .
       dockerfile: docker/Dockerfile.api
 
+      args:
+        RETAINAI_MODEL_VERSION: v1.0.0
+        RETAINAI_MODEL_SHA256: 1493c3453fef21ea395ca9be72aadbf03f7b834b2a1bafcf5db74906bcc98905
+
     image: retainai-api:1.0.0
 
     ports:

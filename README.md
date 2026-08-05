@@ -5,6 +5,7 @@
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)
 ![Docker](https://img.shields.io/badge/Deployment-Docker-2496ED)
+![Model](https://img.shields.io/badge/Model-v1.0.0-purple)
 ![Tests](https://img.shields.io/badge/Tests-10%20Passed-brightgreen)
 
 RetainAI is an end-to-end machine learning system that predicts customer
@@ -23,6 +24,8 @@ production-oriented workflow:
 - Streamlit dashboard
 - Automated tests
 - Dockerized multi-service deployment
+- Versioned model artifact distribution
+- SHA-256 model integrity verification
 
 ---
 
@@ -126,19 +129,12 @@ metrics, so the simpler baseline configuration was retained.
 ```mermaid
 flowchart LR
     U[User] --> S[Streamlit Dashboard]
-
     S -->|HTTP Request| A[FastAPI Service]
-
     A --> V[Input Validation Layer]
-
     V --> P[Prediction Service]
-
     P --> M[Scikit-learn Pipeline]
-
     M --> R[Logistic Regression]
-
     R --> O[Churn Probability]
-
     O --> S
 ```
 
@@ -147,17 +143,18 @@ flowchart LR
 ```mermaid
 flowchart LR
     B[Browser] -->|localhost:8501| D[Streamlit Container]
-
     D -->|http://api:8000| A[FastAPI Container]
-
     A --> P[Validation and Prediction Layer]
-
-    P --> M[Model Artifact]
+    P --> M[Verified Model Artifact]
+    G[GitHub Release v1.0.0] -->|Download during image build| M
 ```
 
 Docker Compose creates an internal network where the Streamlit dashboard
 communicates with the FastAPI service through the service hostname
 `api`.
+
+During the API image build, the versioned model artifact is downloaded
+from GitHub Releases and verified using its SHA-256 checksum.
 
 ---
 
@@ -257,6 +254,55 @@ from the confusion matrix.
 
 ---
 
+## Model Artifact Distribution
+
+The final champion model is published as a versioned GitHub Release asset.
+
+### Release Information
+
+| Item | Value |
+|---|---|
+| Release | `v1.0.0` |
+| Artifact | `retainai_logistic_regression.joblib` |
+| Framework | Scikit-learn |
+| Python | 3.11 |
+| Input features | 19 |
+| Default threshold | 0.50 |
+
+Release page:
+
+```text
+https://github.com/abdulmuinn/retain-ai-customer-retention/releases/tag/v1.0.0
+```
+
+Direct artifact URL:
+
+```text
+https://github.com/abdulmuinn/retain-ai-customer-retention/releases/download/v1.0.0/retainai_logistic_regression.joblib
+```
+
+Expected SHA-256:
+
+```text
+1493c3453fef21ea395ca9be72aadbf03f7b834b2a1bafcf5db74906bcc98905
+```
+
+The script below downloads the model and verifies its checksum before the
+artifact is used:
+
+```bash
+python scripts/download_model.py
+```
+
+The `.joblib` artifact is intentionally excluded from Git version control.
+This keeps the repository lightweight while preserving a reproducible,
+versioned, and verifiable model distribution process.
+
+Only load model artifacts from trusted sources. Python pickle-based
+formats such as Joblib can execute code during deserialization.
+
+---
+
 ## Technology Stack
 
 ### Machine Learning
@@ -284,8 +330,10 @@ from the confusion matrix.
 
 - Docker
 - Docker Compose
+- GitHub Releases
 - Pytest
 - Health checks
+- SHA-256 verification
 - Runtime-specific dependency files
 
 ---
@@ -300,11 +348,8 @@ Install:
 - Docker Desktop
 - Docker Compose
 
-The trained model artifact must exist at:
-
-```text
-models/retainai_logistic_regression.joblib
-```
+An internet connection is required during the first API image build so
+Docker can download the versioned model artifact from GitHub Releases.
 
 ### 1. Clone the repository
 
@@ -313,29 +358,36 @@ git clone https://github.com/abdulmuinn/retain-ai-customer-retention.git
 cd retain-ai-customer-retention
 ```
 
-### 2. Add the model artifact
-
-Place the trained model file at:
-
-```text
-models/retainai_logistic_regression.joblib
-```
-
-### 3. Build and run the application
+### 2. Build and run the application
 
 ```bash
 docker compose up -d --build
 ```
 
-### 4. Check service status
+During the API image build, Docker automatically:
+
+1. Installs the API runtime dependencies
+2. Downloads model version `v1.0.0` from GitHub Releases
+3. Verifies the artifact using its SHA-256 checksum
+4. Stores the verified model inside the API image
+5. Starts the FastAPI and Streamlit services
+
+No manual model placement is required.
+
+### 3. Check service status
 
 ```bash
 docker compose ps
 ```
 
-Both services should report a healthy status.
+Both services should report a healthy status:
 
-### 5. Open the applications
+```text
+retainai-api-1         Up (healthy)
+retainai-dashboard-1   Up (healthy)
+```
+
+### 4. Open the applications
 
 | Service | Address |
 |---|---|
@@ -343,11 +395,31 @@ Both services should report a healthy status.
 | FastAPI health check | `http://localhost:8000/health` |
 | Swagger API documentation | `http://localhost:8000/docs` |
 
-### 6. Stop the application
+### 5. Stop the application
 
 ```bash
 docker compose down
 ```
+
+### Rebuild After Source Changes
+
+```bash
+docker compose up -d --build
+```
+
+### View Service Logs
+
+```bash
+docker compose logs --tail=100
+```
+
+Follow logs in real time:
+
+```bash
+docker compose logs -f
+```
+
+Press `Ctrl + C` to stop following logs without stopping the containers.
 
 ---
 
@@ -368,13 +440,30 @@ python -m pip install -r requirements-dashboard.txt
 python -m pip install pytest
 ```
 
-### 3. Start FastAPI
+### 3. Download and verify the model
+
+```bash
+python scripts/download_model.py
+```
+
+Expected output:
+
+```text
+Downloading model version: v1.0.0
+Model berhasil diunduh dan diverifikasi:
+.../models/retainai_logistic_regression.joblib
+```
+
+If the model already exists and its checksum is valid, the script will
+reuse the local artifact.
+
+### 4. Start FastAPI
 
 ```bash
 python -m uvicorn src.api.main:app --reload
 ```
 
-### 4. Start Streamlit in another terminal
+### 5. Start Streamlit in another terminal
 
 ```bash
 python -m streamlit run app/streamlit_app.py
@@ -383,6 +472,14 @@ python -m streamlit run app/streamlit_app.py
 ---
 
 ## Running the Tests
+
+Ensure the model is available first:
+
+```bash
+python scripts/download_model.py
+```
+
+Then run:
 
 ```bash
 python -m pytest -q
@@ -406,6 +503,9 @@ The automated tests cover:
 - Batch prediction
 - Invalid API input
 - Unknown input fields
+
+A dependency deprecation warning may appear in the current local test
+environment. It does not cause a test failure.
 
 ---
 
@@ -465,11 +565,13 @@ The final model artifact is generated by:
 06_final_model_evaluation.ipynb
 ```
 
-and saved to:
+and saved locally to:
 
 ```text
 models/retainai_logistic_regression.joblib
 ```
+
+The published production artifact is distributed through GitHub Releases.
 
 ---
 
@@ -478,6 +580,7 @@ models/retainai_logistic_regression.joblib
 ```text
 retain-ai-customer-retention/
 ├── app/
+│   ├── __init__.py
 │   ├── api_client.py
 │   └── streamlit_app.py
 ├── data/
@@ -488,7 +591,7 @@ retain-ai-customer-retention/
 │   ├── Dockerfile.api
 │   └── Dockerfile.streamlit
 ├── models/
-│   └── retainai_logistic_regression.joblib
+│   └── retainai_logistic_regression.joblib  # generated or downloaded locally
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_exploratory_analysis.ipynb
@@ -501,19 +604,26 @@ retain-ai-customer-retention/
 │   ├── figures/
 │   └── *.csv
 ├── scripts/
+│   ├── download_model.py
 │   └── export_runtime_requirements.py
 ├── src/
+│   ├── __init__.py
 │   ├── api/
+│   │   ├── __init__.py
 │   │   ├── main.py
 │   │   └── schemas.py
 │   ├── features/
+│   │   ├── __init__.py
 │   │   └── customer_schema.py
 │   ├── models/
+│   │   ├── __init__.py
 │   │   └── predict.py
 │   └── config.py
 ├── tests/
 │   ├── test_api.py
 │   └── test_predict.py
+├── .dockerignore
+├── .gitignore
 ├── compose.yaml
 ├── requirements-api.txt
 ├── requirements-dashboard.txt
@@ -538,6 +648,8 @@ limitations that must be considered before real business deployment.
 - Fairness analysis requires further development.
 - Business recommendations are rule-based and should be validated through
   controlled experiments.
+- The model artifact is downloaded during the image build, so the first
+  Docker build requires network access to GitHub Releases.
 
 Before production deployment, the business should define:
 
@@ -564,12 +676,16 @@ Before production deployment, the business should define:
 - [x] Streamlit dashboard
 - [x] Automated tests
 - [x] Docker Compose deployment
-- [ ] Publish model artifact through GitHub Releases or model registry
+- [x] Publish model artifact through GitHub Releases
+- [x] Add verified model artifact downloader
+- [x] Download and verify the model during API image build
 - [ ] Add GitHub Actions CI
 - [ ] Deploy the application to a cloud platform
-- [ ] Add logging and monitoring
+- [ ] Add structured logging and monitoring
 - [ ] Add data-drift detection
 - [ ] Add model-version tracking
+- [ ] Add fairness evaluation
+- [ ] Add probability calibration analysis
 
 ---
 

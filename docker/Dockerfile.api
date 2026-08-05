@@ -4,9 +4,21 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
+ARG RETAINAI_MODEL_VERSION=v1.0.0
+ARG RETAINAI_MODEL_SHA256=1493c3453fef21ea395ca9be72aadbf03f7b834b2a1bafcf5db74906bcc98905
+
+ENV RETAINAI_MODEL_VERSION=${RETAINAI_MODEL_VERSION} \
+    RETAINAI_MODEL_SHA256=${RETAINAI_MODEL_SHA256}
+
 WORKDIR /workspace
 
-# Menjalankan aplikasi sebagai non-root user.
+RUN apt-get update \
+    && apt-get install \
+        --yes \
+        --no-install-recommends \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --system appgroup \
     && useradd \
         --system \
@@ -14,7 +26,6 @@ RUN groupadd --system appgroup \
         --create-home \
         appuser
 
-# Dependency disalin lebih dahulu agar Docker cache lebih efektif.
 COPY requirements-api.txt ./requirements-api.txt
 
 RUN python -m pip install --upgrade pip \
@@ -22,12 +33,14 @@ RUN python -m pip install --upgrade pip \
         --no-cache-dir \
         -r requirements-api.txt
 
-# Hanya file runtime yang dimasukkan.
 COPY --chown=appuser:appgroup src ./src
 
 COPY --chown=appuser:appgroup \
-    models/retainai_logistic_regression.joblib \
-    ./models/retainai_logistic_regression.joblib
+    scripts/download_model.py \
+    ./scripts/download_model.py
+
+RUN python scripts/download_model.py \
+    && chown -R appuser:appgroup ./models
 
 USER appuser
 

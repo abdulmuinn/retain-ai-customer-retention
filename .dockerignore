@@ -39,3 +39,6 @@ dist/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Model diunduh dari GitHub Release saat build
+models/
