@@ -6,7 +6,7 @@
 ![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)
 ![Docker](https://img.shields.io/badge/Deployment-Docker-2496ED)
 ![Model](https://img.shields.io/badge/Model-v1.0.0-purple)
-![Tests](https://img.shields.io/badge/Tests-10%20Passed-brightgreen)
+[![RetainAI CI](https://github.com/abdulmuinn/retain-ai-customer-retention/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulmuinn/retain-ai-customer-retention/actions/workflows/ci.yml)
 
 RetainAI is an end-to-end machine learning system that predicts customer
 churn risk and helps retention teams prioritize the customers who should
@@ -679,7 +679,7 @@ Before production deployment, the business should define:
 - [x] Publish model artifact through GitHub Releases
 - [x] Add verified model artifact downloader
 - [x] Download and verify the model during API image build
-- [ ] Add GitHub Actions CI
+- [x] Add GitHub Actions CI
 - [ ] Deploy the application to a cloud platform
 - [ ] Add structured logging and monitoring
 - [ ] Add data-drift detection
