@@ -10,6 +10,28 @@ import httpx
 
 
 DEFAULT_API_URL = "http://127.0.0.1:8000"
+DEFAULT_API_TIMEOUT = 30.0
+
+
+def get_api_timeout() -> float:
+    """Mengambil timeout API dari environment variable."""
+
+    raw_timeout = os.getenv(
+        "RETAINAI_API_TIMEOUT"
+    )
+
+    if raw_timeout is None:
+        return DEFAULT_API_TIMEOUT
+
+    try:
+        timeout = float(raw_timeout)
+    except ValueError:
+        return DEFAULT_API_TIMEOUT
+
+    return max(
+        timeout,
+        1.0,
+    )
 
 
 class RetainAIAPIError(RuntimeError):
@@ -22,7 +44,7 @@ class RetainAIClient:
     def __init__(
         self,
         base_url: str | None = None,
-        timeout: float = 30.0,
+        timeout: float | None = None,
     ) -> None:
         configured_url = (
             base_url
@@ -31,7 +53,11 @@ class RetainAIClient:
         )
 
         self.base_url = configured_url.rstrip("/")
-        self.timeout = timeout
+        self.timeout = (
+            timeout
+            if timeout is not None
+            else get_api_timeout()
+        )
 
     def _request(
         self,

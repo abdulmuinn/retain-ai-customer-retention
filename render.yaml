@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: retainai-api-abdulmuinn
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+
+    dockerContext: .
+    dockerfilePath: ./docker/Dockerfile.api
+
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+
+  - type: web
+    name: retainai-dashboard-abdulmuinn
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+
+    dockerContext: .
+    dockerfilePath: ./docker/Dockerfile.streamlit
+
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: checksPass
+
+    envVars:
+      - key: RETAINAI_API_URL
+        value: https://retainai-api-abdulmuinn.onrender.com
+
+      - key: RETAINAI_API_TIMEOUT
+        value: "120"
