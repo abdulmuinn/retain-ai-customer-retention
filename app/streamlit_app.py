@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 
 import pandas as pd
 import streamlit as st
@@ -11,6 +12,7 @@ from app.api_client import (
     RetainAIAPIError,
     RetainAIClient,
 )
+from app.direct_client import DirectPredictionClient
 
 
 st.set_page_config(
@@ -20,9 +22,56 @@ st.set_page_config(
 )
 
 
-@st.cache_resource
-def get_api_client() -> RetainAIClient:
-    """Membuat satu API client selama sesi Streamlit."""
+def get_deployment_mode() -> str:
+    """
+    Menentukan cara Streamlit menjalankan prediksi.
+
+    api:
+        Streamlit berkomunikasi dengan FastAPI.
+
+    direct:
+        Streamlit memuat model dan melakukan prediksi langsung.
+    """
+
+    configured_mode = os.getenv(
+        "RETAINAI_DEPLOYMENT_MODE"
+    )
+
+    if not configured_mode:
+        try:
+            configured_mode = str(
+                st.secrets[
+                    "RETAINAI_DEPLOYMENT_MODE"
+                ]
+            )
+        except Exception:
+            configured_mode = "api"
+
+    normalized_mode = (
+        configured_mode
+        .strip()
+        .lower()
+    )
+
+    if normalized_mode not in {
+        "api",
+        "direct",
+    }:
+        return "api"
+
+    return normalized_mode
+
+
+@st.cache_resource(
+    show_spinner="Menyiapkan RetainAI..."
+)
+def get_prediction_client(
+    deployment_mode: str,
+) -> RetainAIClient | DirectPredictionClient:
+    """Membuat prediction client sesuai mode deployment."""
+
+    if deployment_mode == "direct":
+        return DirectPredictionClient()
 
     return RetainAIClient()
 
@@ -94,7 +143,18 @@ def generate_recommendations(
     return recommendations
 
 
-client = get_api_client()
+deployment_mode = get_deployment_mode()
+
+try:
+    client = get_prediction_client(
+        deployment_mode
+    )
+except RetainAIAPIError as error:
+    st.error(
+        "RetainAI gagal disiapkan."
+    )
+    st.error(str(error))
+    st.stop()
 
 st.title("RetainAI Customer Retention System")
 
@@ -110,17 +170,37 @@ with st.sidebar:
         health = client.health()
 
         if health["model_loaded"]:
-            st.success("API online — model loaded")
+            if deployment_mode == "direct":
+                st.success(
+                    "Direct model mode — model loaded"
+                )
+            else:
+                st.success(
+                    "API online — model loaded"
+                )
         else:
-            st.warning("API online — model unavailable")
+            st.warning(
+                "Prediction model unavailable"
+            )
 
-    except RetainAIAPIError:
-        st.error("API offline")
+    except RetainAIAPIError as error:
+        if deployment_mode == "direct":
+            st.error(
+                "Direct model mode unavailable"
+            )
+            st.caption(str(error))
+        else:
+            st.error("API offline")
 
-        st.code(
-            "python -m uvicorn "
-            "src.api.main:app --reload"
-        )
+            st.code(
+                "python -m uvicorn "
+                "src.api.main:app --reload"
+            )
+
+    st.caption(
+        f"Deployment mode: "
+        f"{deployment_mode.upper()}"
+    )
 
     st.divider()
 
