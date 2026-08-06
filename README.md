@@ -7,6 +7,11 @@
 ![Docker](https://img.shields.io/badge/Deployment-Docker-2496ED)
 ![Model](https://img.shields.io/badge/Model-v1.0.0-purple)
 [![RetainAI CI](https://github.com/abdulmuinn/retain-ai-customer-retention/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulmuinn/retain-ai-customer-retention/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Application-brightgreen)](https://retainai-customer-retention.streamlit.app)
+
+### Application Preview
+
+![RetainAI Live Demo](docs/images/retainai-live-demo.png)
 
 RetainAI is an end-to-end machine learning system that predicts customer
 churn risk and helps retention teams prioritize the customers who should
@@ -27,6 +32,33 @@ production-oriented workflow:
 - Versioned model artifact distribution
 - SHA-256 model integrity verification
 
+---
+
+## Live Demo
+
+Try the deployed application:
+
+**[Open RetainAI Customer Retention System](https://retainai-customer-retention.streamlit.app)**
+
+The public demo runs in direct prediction mode:
+
+```text
+Browser
+   ↓
+Streamlit Community Cloud
+   ↓
+Direct Prediction Client
+   ↓
+Verified Scikit-learn Model
+
+The model artifact is downloaded from GitHub Releases and verified using
+its SHA-256 checksum before being loaded.
+
+The repository also includes a separate FastAPI prediction service and
+Docker Compose deployment for production-oriented local execution.
+
+The public demo may take a few moments to start after a period of
+inactivity.
 ---
 
 ## Business Problem
@@ -582,7 +614,10 @@ retain-ai-customer-retention/
 ├── app/
 │   ├── __init__.py
 │   ├── api_client.py
+│   ├── direct_client.py
+│   ├── requirements.txt
 │   └── streamlit_app.py
+├── render.yaml  # optional Render deployment configuration
 ├── data/
 │   ├── interim/
 │   ├── processed/
@@ -680,7 +715,8 @@ Before production deployment, the business should define:
 - [x] Add verified model artifact downloader
 - [x] Download and verify the model during API image build
 - [x] Add GitHub Actions CI
-- [ ] Deploy the application to a cloud platform
+- [x] Add direct prediction mode for public Streamlit deployment
+- [x] Deploy the application to a cloud platform
 - [ ] Add structured logging and monitoring
 - [ ] Add data-drift detection
 - [ ] Add model-version tracking
