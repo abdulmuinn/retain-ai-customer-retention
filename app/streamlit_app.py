@@ -36,6 +36,211 @@ FINAL_TEST_METRICS = {
     "Lift@20%": "2.57×",
 }
 
+CUSTOMER_FORM_DEFAULTS: dict[str, Any] = {
+    "customer_gender": "Female",
+    "customer_senior_citizen": 0,
+    "customer_partner": "No",
+    "customer_dependents": "No",
+    "customer_tenure": 2,
+    "customer_phone_service": "Yes",
+    "customer_multiple_lines": "No",
+    "customer_internet_service": "Fiber optic",
+    "customer_online_security": "No",
+    "customer_online_backup": "No",
+    "customer_device_protection": "No",
+    "customer_tech_support": "No",
+    "customer_streaming_tv": "No",
+    "customer_streaming_movies": "No",
+    "customer_contract": "Month-to-month",
+    "customer_paperless_billing": "Yes",
+    "customer_payment_method": "Electronic check",
+    "customer_monthly_charges": 95.70,
+    "customer_total_charges": "190.40",
+    "customer_threshold": 0.50,
+}
+
+
+HIGH_RISK_EXAMPLE: dict[str, Any] = {
+    "customer_gender": "Female",
+    "customer_senior_citizen": 1,
+    "customer_partner": "No",
+    "customer_dependents": "No",
+    "customer_tenure": 2,
+    "customer_phone_service": "Yes",
+    "customer_multiple_lines": "Yes",
+    "customer_internet_service": "Fiber optic",
+    "customer_online_security": "No",
+    "customer_online_backup": "No",
+    "customer_device_protection": "No",
+    "customer_tech_support": "No",
+    "customer_streaming_tv": "Yes",
+    "customer_streaming_movies": "Yes",
+    "customer_contract": "Month-to-month",
+    "customer_paperless_billing": "Yes",
+    "customer_payment_method": "Electronic check",
+    "customer_monthly_charges": 95.70,
+    "customer_total_charges": "191.40",
+    "customer_threshold": 0.50,
+}
+
+
+LOW_RISK_EXAMPLE: dict[str, Any] = {
+    "customer_gender": "Male",
+    "customer_senior_citizen": 0,
+    "customer_partner": "Yes",
+    "customer_dependents": "Yes",
+    "customer_tenure": 60,
+    "customer_phone_service": "Yes",
+    "customer_multiple_lines": "No",
+    "customer_internet_service": "DSL",
+    "customer_online_security": "Yes",
+    "customer_online_backup": "Yes",
+    "customer_device_protection": "Yes",
+    "customer_tech_support": "Yes",
+    "customer_streaming_tv": "No",
+    "customer_streaming_movies": "No",
+    "customer_contract": "Two year",
+    "customer_paperless_billing": "No",
+    "customer_payment_method": "Bank transfer (automatic)",
+    "customer_monthly_charges": 65.00,
+    "customer_total_charges": "3900.00",
+    "customer_threshold": 0.50,
+}
+
+DEMO_BATCH_CUSTOMERS: list[dict[str, Any]] = [
+    {
+        "customerID": "DEMO-001",
+        "gender": "Female",
+        "SeniorCitizen": 1,
+        "Partner": "No",
+        "Dependents": "No",
+        "tenure": 2,
+        "PhoneService": "Yes",
+        "MultipleLines": "Yes",
+        "InternetService": "Fiber optic",
+        "OnlineSecurity": "No",
+        "OnlineBackup": "No",
+        "DeviceProtection": "No",
+        "TechSupport": "No",
+        "StreamingTV": "Yes",
+        "StreamingMovies": "Yes",
+        "Contract": "Month-to-month",
+        "PaperlessBilling": "Yes",
+        "PaymentMethod": "Electronic check",
+        "MonthlyCharges": 95.70,
+        "TotalCharges": 191.40,
+    },
+    {
+        "customerID": "DEMO-002",
+        "gender": "Male",
+        "SeniorCitizen": 0,
+        "Partner": "Yes",
+        "Dependents": "Yes",
+        "tenure": 60,
+        "PhoneService": "Yes",
+        "MultipleLines": "No",
+        "InternetService": "DSL",
+        "OnlineSecurity": "Yes",
+        "OnlineBackup": "Yes",
+        "DeviceProtection": "Yes",
+        "TechSupport": "Yes",
+        "StreamingTV": "No",
+        "StreamingMovies": "No",
+        "Contract": "Two year",
+        "PaperlessBilling": "No",
+        "PaymentMethod": "Bank transfer (automatic)",
+        "MonthlyCharges": 65.00,
+        "TotalCharges": 3900.00,
+    },
+    {
+        "customerID": "DEMO-003",
+        "gender": "Female",
+        "SeniorCitizen": 0,
+        "Partner": "No",
+        "Dependents": "No",
+        "tenure": 5,
+        "PhoneService": "Yes",
+        "MultipleLines": "No",
+        "InternetService": "Fiber optic",
+        "OnlineSecurity": "No",
+        "OnlineBackup": "Yes",
+        "DeviceProtection": "No",
+        "TechSupport": "No",
+        "StreamingTV": "Yes",
+        "StreamingMovies": "Yes",
+        "Contract": "Month-to-month",
+        "PaperlessBilling": "Yes",
+        "PaymentMethod": "Electronic check",
+        "MonthlyCharges": 88.50,
+        "TotalCharges": 442.50,
+    },
+    {
+        "customerID": "DEMO-004",
+        "gender": "Male",
+        "SeniorCitizen": 0,
+        "Partner": "Yes",
+        "Dependents": "No",
+        "tenure": 36,
+        "PhoneService": "Yes",
+        "MultipleLines": "Yes",
+        "InternetService": "DSL",
+        "OnlineSecurity": "Yes",
+        "OnlineBackup": "Yes",
+        "DeviceProtection": "Yes",
+        "TechSupport": "Yes",
+        "StreamingTV": "No",
+        "StreamingMovies": "No",
+        "Contract": "One year",
+        "PaperlessBilling": "No",
+        "PaymentMethod": "Credit card (automatic)",
+        "MonthlyCharges": 61.20,
+        "TotalCharges": 2203.20,
+    },
+    {
+        "customerID": "DEMO-005",
+        "gender": "Female",
+        "SeniorCitizen": 1,
+        "Partner": "No",
+        "Dependents": "No",
+        "tenure": 1,
+        "PhoneService": "Yes",
+        "MultipleLines": "No",
+        "InternetService": "Fiber optic",
+        "OnlineSecurity": "No",
+        "OnlineBackup": "No",
+        "DeviceProtection": "No",
+        "TechSupport": "No",
+        "StreamingTV": "No",
+        "StreamingMovies": "Yes",
+        "Contract": "Month-to-month",
+        "PaperlessBilling": "Yes",
+        "PaymentMethod": "Electronic check",
+        "MonthlyCharges": 82.40,
+        "TotalCharges": 82.40,
+    },
+    {
+        "customerID": "DEMO-006",
+        "gender": "Male",
+        "SeniorCitizen": 0,
+        "Partner": "Yes",
+        "Dependents": "Yes",
+        "tenure": 72,
+        "PhoneService": "Yes",
+        "MultipleLines": "Yes",
+        "InternetService": "DSL",
+        "OnlineSecurity": "Yes",
+        "OnlineBackup": "Yes",
+        "DeviceProtection": "Yes",
+        "TechSupport": "Yes",
+        "StreamingTV": "Yes",
+        "StreamingMovies": "Yes",
+        "Contract": "Two year",
+        "PaperlessBilling": "No",
+        "PaymentMethod": "Bank transfer (automatic)",
+        "MonthlyCharges": 76.00,
+        "TotalCharges": 5472.00,
+    },
+]
 
 st.set_page_config(
     page_title="RetainAI",
@@ -90,15 +295,23 @@ def internet_addon_input(
     internet_service: str,
     key: str,
 ) -> str:
-    """Render a consistent internet add-on input."""
+    """Render and synchronize an internet add-on input."""
 
     if internet_service == "No":
+        st.session_state[key] = "No internet service"
+
         return st.selectbox(
             label,
             options=["No internet service"],
             disabled=True,
             key=key,
         )
+
+    if (
+        st.session_state.get(key)
+        == "No internet service"
+    ):
+        st.session_state[key] = "No"
 
     return st.selectbox(
         label,
@@ -151,6 +364,32 @@ def generate_recommendations(
 
     return recommendations
 
+def initialize_customer_form() -> None:
+    """Initialize customer form values once per Streamlit session."""
+
+    for state_key, default_value in (
+        CUSTOMER_FORM_DEFAULTS.items()
+    ):
+        st.session_state.setdefault(
+            state_key,
+            default_value,
+        )
+
+
+def load_customer_profile(
+    profile: dict[str, Any],
+) -> None:
+    """Load one predefined profile into the customer form."""
+
+    for state_key, value in profile.items():
+        st.session_state[state_key] = value
+
+def get_demo_batch_dataframe() -> pd.DataFrame:
+    """Return built-in customer records for the batch-scoring demo."""
+
+    return pd.DataFrame(
+        DEMO_BATCH_CUSTOMERS
+    ).copy()
 
 def prepare_batch_records(
     uploaded_df: pd.DataFrame,
@@ -363,6 +602,19 @@ Scikit-learn Pipeline
 Logistic Regression
 """.strip()
 
+def assign_risk_segment(probability: float) -> str:
+    """Convert churn probability into a business-friendly risk segment."""
+
+    if probability >= 0.75:
+        return "Critical"
+
+    if probability >= 0.50:
+        return "High"
+
+    if probability >= 0.25:
+        return "Medium"
+
+    return "Low"
 
 deployment_mode = get_deployment_mode()
 
@@ -446,6 +698,44 @@ with single_tab:
         "Enter a customer profile to estimate churn probability "
         "and generate retention recommendations."
     )
+    
+    initialize_customer_form()
+    
+    st.markdown("#### Quick Start")
+    
+    st.caption(
+        "Load an illustrative customer profile, review the inputs, "
+        "and run the model without completing every field manually."
+    )
+    
+    high_risk_column, low_risk_column, reset_column = (
+        st.columns(3)
+    )
+    
+    high_risk_column.button(
+        "Load high-risk example",
+        on_click=load_customer_profile,
+        args=(HIGH_RISK_EXAMPLE,),
+        width="stretch",
+    )
+    
+    low_risk_column.button(
+        "Load low-risk example",
+        on_click=load_customer_profile,
+        args=(LOW_RISK_EXAMPLE,),
+        width="stretch",
+    )
+    
+    reset_column.button(
+        "Reset form",
+        on_click=load_customer_profile,
+        args=(CUSTOMER_FORM_DEFAULTS,),
+        width="stretch",
+    )
+    
+    st.divider()
+    
+    
 
     demographic_column, account_column = st.columns(2)
 
@@ -455,6 +745,7 @@ with single_tab:
         gender = st.selectbox(
             "Gender",
             options=["Female", "Male"],
+            key="customer_gender",
         )
 
         senior_citizen = st.selectbox(
@@ -463,41 +754,62 @@ with single_tab:
             format_func=lambda value: (
                 "Yes" if value == 1 else "No"
             ),
+            key="customer_senior_citizen",
         )
 
         partner = st.selectbox(
             "Partner",
             options=["No", "Yes"],
+            key="customer_partner",
         )
 
         dependents = st.selectbox(
             "Dependents",
             options=["No", "Yes"],
+            key="customer_dependents",
         )
 
         tenure = st.number_input(
             "Tenure in months",
             min_value=0,
             max_value=120,
-            value=2,
             step=1,
+            key="customer_tenure",
         )
 
         phone_service = st.selectbox(
             "Phone service",
             options=["Yes", "No"],
+            key="customer_phone_service",
         )
+        
+        if phone_service == "No":
+            st.session_state[
+                "customer_multiple_lines"
+            ] = "No phone service"
+        
+        elif (
+            st.session_state.get(
+                "customer_multiple_lines"
+            )
+            == "No phone service"
+        ):
+            st.session_state[
+                "customer_multiple_lines"
+            ] = "No"
 
         if phone_service == "No":
             multiple_lines = st.selectbox(
                 "Multiple lines",
                 options=["No phone service"],
                 disabled=True,
+                key="customer_multiple_lines",
             )
         else:
             multiple_lines = st.selectbox(
                 "Multiple lines",
                 options=["No", "Yes"],
+                key="customer_multiple_lines",
             )
 
     with account_column:
@@ -510,43 +822,43 @@ with single_tab:
                 "Fiber optic",
                 "No",
             ],
-            index=1,
+            key="customer_internet_service",
         )
 
         online_security = internet_addon_input(
             "Online security",
             internet_service,
-            "online_security",
+            "customer_online_security",
         )
 
         online_backup = internet_addon_input(
             "Online backup",
             internet_service,
-            "online_backup",
+            "customer_online_backup",
         )
 
         device_protection = internet_addon_input(
             "Device protection",
             internet_service,
-            "device_protection",
+            "customer_device_protection",
         )
 
         tech_support = internet_addon_input(
             "Technical support",
             internet_service,
-            "tech_support",
+            "customer_tech_support",
         )
 
         streaming_tv = internet_addon_input(
             "Streaming TV",
             internet_service,
-            "streaming_tv",
+            "customer_streaming_tv",
         )
 
         streaming_movies = internet_addon_input(
             "Streaming movies",
             internet_service,
-            "streaming_movies",
+            "customer_streaming_movies",
         )
 
         contract = st.selectbox(
@@ -556,11 +868,13 @@ with single_tab:
                 "One year",
                 "Two year",
             ],
+            key="customer_contract",
         )
 
         paperless_billing = st.selectbox(
             "Paperless billing",
             options=["Yes", "No"],
+            key="customer_paperless_billing"
         )
 
         payment_method = st.selectbox(
@@ -571,30 +885,31 @@ with single_tab:
                 "Bank transfer (automatic)",
                 "Credit card (automatic)",
             ],
+            key="customer_payment_method",
         )
 
         monthly_charges = st.number_input(
             "Monthly charges",
             min_value=0.0,
-            value=95.70,
             step=0.50,
+            key="customer_monthly_charges",
         )
 
         total_charges_text = st.text_input(
             "Total charges",
-            value="190.40",
             help=(
                 "Leave this field empty for a new customer "
                 "who does not yet have accumulated charges."
             ),
+            key="customer_total_charges",
         )
 
     threshold = st.slider(
         "Classification threshold",
         min_value=0.05,
         max_value=0.95,
-        value=0.50,
         step=0.05,
+        key="customer_threshold",
     )
 
     predict_button = st.button(
@@ -703,162 +1018,333 @@ with batch_tab:
     st.subheader("Batch Customer Scoring")
 
     st.write(
-        "Upload a CSV file to score multiple customers, "
-        "rank their churn risk, and identify the top 20% priority group."
+        "Score multiple customers, rank them by predicted churn risk, "
+        "and identify the highest-priority retention group."
     )
 
-    uploaded_file = st.file_uploader(
-        "Upload customer CSV",
-        type=["csv"],
+    st.markdown("#### Data Source")
+
+    batch_data_source = st.radio(
+        "Choose how you want to provide customer data",
+        options=[
+            "Built-in demo",
+            "Upload CSV",
+        ],
+        horizontal=True,
+        key="batch_data_source",
     )
+
+    uploaded_df: pd.DataFrame | None = None
+
+    if batch_data_source == "Built-in demo":
+        uploaded_df = get_demo_batch_dataframe()
+
+        st.success(
+            "Demo dataset loaded — ready for scoring."
+        )
+
+        st.caption(
+            "These are illustrative customer profiles created "
+            "specifically for demonstrating RetainAI."
+        )
+
+        demo_csv = uploaded_df.to_csv(
+            index=False
+        ).encode("utf-8")
+
+        st.download_button(
+            "Download sample CSV",
+            data=demo_csv,
+            file_name="retainai_demo_customers.csv",
+            mime="text/csv",
+        )
+
+    else:
+        uploaded_file = st.file_uploader(
+            "Upload customer CSV",
+            type=["csv"],
+        )
+
+        if uploaded_file is not None:
+            try:
+                uploaded_df = pd.read_csv(
+                    uploaded_file
+                )
+            except Exception as error:
+                st.error(
+                    "The uploaded CSV could not be read: "
+                    f"{error}"
+                )
 
     batch_threshold = st.slider(
         "Batch classification threshold",
         min_value=0.05,
         max_value=0.95,
-        value=0.50,
         step=0.05,
         key="batch_threshold",
     )
 
-    if uploaded_file is not None:
-        try:
-            uploaded_df = pd.read_csv(uploaded_file)
-        except Exception as error:
-            st.error(
-                "The uploaded CSV could not be read: "
-                f"{error}"
-            )
-        else:
-            st.write(
-                f"Rows: {len(uploaded_df):,} | "
-                f"Columns: {uploaded_df.shape[1]}"
-            )
+if uploaded_df is not None:
+    st.write(
+        f"Rows: {len(uploaded_df):,} | "
+        f"Columns: {uploaded_df.shape[1]}"
+    )
 
-            if uploaded_df.empty:
-                st.warning(
-                    "The uploaded CSV does not contain any customer rows."
+    if uploaded_df.empty:
+        st.warning(
+            "The dataset does not contain any customer rows."
+        )
+
+    else:
+        st.dataframe(
+            uploaded_df.head(10),
+            width="stretch",
+        )
+
+        if st.button(
+            "Score customers",
+            type="primary",
+        ):
+            try:
+                customer_records = prepare_batch_records(
+                    uploaded_df
                 )
-            else:
+
+                all_results = score_batch_records(
+                    prediction_client=client,
+                    customer_records=customer_records,
+                    threshold=batch_threshold,
+                )
+
+                result_df = uploaded_df.copy()
+
+                result_df["predicted_churn"] = [
+                    result["predicted_churn"]
+                    for result in all_results
+                ]
+
+                result_df["predicted_label"] = [
+                    result["predicted_label"]
+                    for result in all_results
+                ]
+
+                result_df["churn_probability"] = [
+                    result["churn_probability"]
+                    for result in all_results
+                ]
+                
+                result_df["risk_segment"] = (
+                    result_df["churn_probability"]
+                    .apply(assign_risk_segment)
+                )
+
+                contact_limit = math.ceil(
+                    len(result_df)
+                    * RETENTION_CONTACT_RATE
+                )
+
+                priority_indexes = (
+                    result_df["churn_probability"]
+                    .nlargest(contact_limit)
+                    .index
+                )
+
+                result_df[
+                    "retention_priority"
+                ] = "Standard"
+
+                result_df.loc[
+                    priority_indexes,
+                    "retention_priority",
+                ] = "Top 20%"
+
+                result_df = result_df.sort_values(
+                    "churn_probability",
+                    ascending=False,
+                    kind="stable",
+                )
+
+                metric_one, metric_two, metric_three = (
+                    st.columns(3)
+                )
+
+                metric_one.metric(
+                    "Scored customers",
+                    f"{len(result_df):,}",
+                )
+
+                metric_two.metric(
+                    "Predicted churn",
+                    int(
+                        result_df[
+                            "predicted_churn"
+                        ].sum()
+                    ),
+                )
+
+                metric_three.metric(
+                    "Top 20% priority",
+                    contact_limit,
+                )
+                
+                highest_risk_row = result_df.iloc[0]
+
+                highest_risk_probability = float(
+                    highest_risk_row["churn_probability"]
+                )
+                
+                average_risk_probability = float(
+                    result_df["churn_probability"].mean()
+                )
+                
+                predicted_churn_count = int(
+                    result_df["predicted_churn"].sum()
+                )
+                
+                predicted_churn_rate = (
+                    predicted_churn_count
+                    / len(result_df)
+                )
+                
+                priority_customers = result_df.loc[
+                    result_df["retention_priority"] == "Top 20%"
+                ].copy()
+                
+                priority_customer_ids = (
+                    priority_customers["customerID"]
+                    .astype(str)
+                    .tolist()
+                    if "customerID" in priority_customers.columns
+                    else []
+                )
+                
+                risk_segment_counts = (
+                    result_df["risk_segment"]
+                    .value_counts()
+                    .reindex(
+                        ["Critical", "High", "Medium", "Low"],
+                        fill_value=0,
+                    )
+                )
+                
+                st.markdown("#### Risk Distribution")
+
+                segment_col_one, segment_col_two, segment_col_three, segment_col_four = (
+                    st.columns(4)
+                )
+                
+                segment_col_one.metric(
+                    "Critical",
+                    int(risk_segment_counts["Critical"]),
+                )
+                
+                segment_col_two.metric(
+                    "High",
+                    int(risk_segment_counts["High"]),
+                )
+                
+                segment_col_three.metric(
+                    "Medium",
+                    int(risk_segment_counts["Medium"]),
+                )
+                
+                segment_col_four.metric(
+                    "Low",
+                    int(risk_segment_counts["Low"]),
+                )
+                
+                st.divider()
+                
+                st.subheader("Executive Summary")
+                
+                st.write(
+                    f"**{contact_limit} of {len(result_df)} customers** "
+                    "should be prioritized for retention outreach based on "
+                    "their predicted churn risk."
+                )
+                
+                summary_col_one, summary_col_two, summary_col_three = (
+                    st.columns(3)
+                )
+                
+                summary_col_one.metric(
+                    "Highest churn risk",
+                    f"{highest_risk_probability:.1%}",
+                )
+                
+                summary_col_two.metric(
+                    "Average predicted risk",
+                    f"{average_risk_probability:.1%}",
+                )
+                
+                summary_col_three.metric(
+                    "Predicted churn rate",
+                    f"{predicted_churn_rate:.1%}",
+                )
+                
+                if "customerID" in result_df.columns:
+                    highest_risk_customer = str(
+                        highest_risk_row["customerID"]
+                    )
+                
+                    st.info(
+                        f"Highest-risk customer: **{highest_risk_customer}** "
+                        f"with a predicted churn probability of "
+                        f"**{highest_risk_probability:.1%}**."
+                    )
+                
+                if priority_customer_ids:
+                    st.write(
+                        "**Recommended retention outreach:** "
+                        + ", ".join(priority_customer_ids)
+                    )
+                
+                st.caption(
+                    "These recommendations prioritize customers by model-generated "
+                    "risk scores. They do not guarantee that a customer will churn "
+                    "or that a retention action will prevent churn."
+                )
+
+                st.caption(
+                    "Priority is assigned by probability ranking, "
+                    "independently of the classification threshold."
+                )
+                
+                result_df.insert(
+                    0,
+                    "risk_rank",
+                    range(
+                        1,
+                        len(result_df) + 1,
+                    ),
+                )
+                
+                st.subheader("Detailed Customer Risk Ranking")
+
                 st.dataframe(
-                    uploaded_df.head(10),
+                    result_df.head(50),
                     width="stretch",
                 )
 
-                if st.button(
-                    "Score uploaded customers",
-                    type="primary",
-                ):
-                    try:
-                        customer_records = prepare_batch_records(
-                            uploaded_df
-                        )
+                csv_result = result_df.to_csv(
+                    index=False
+                ).encode("utf-8")
 
-                        all_results = score_batch_records(
-                            prediction_client=client,
-                            customer_records=customer_records,
-                            threshold=batch_threshold,
-                        )
+                st.download_button(
+                    "Download scoring results",
+                    data=csv_result,
+                    file_name="retainai_scoring_results.csv",
+                    mime="text/csv",
+                )
 
-                        result_df = uploaded_df.copy()
+            except RetainAIAPIError as error:
+                st.error(str(error))
 
-                        result_df["predicted_churn"] = [
-                            result["predicted_churn"]
-                            for result in all_results
-                        ]
-
-                        result_df["predicted_label"] = [
-                            result["predicted_label"]
-                            for result in all_results
-                        ]
-
-                        result_df["churn_probability"] = [
-                            result["churn_probability"]
-                            for result in all_results
-                        ]
-
-                        contact_limit = math.ceil(
-                            len(result_df)
-                            * RETENTION_CONTACT_RATE
-                        )
-
-                        priority_indexes = (
-                            result_df[
-                                "churn_probability"
-                            ]
-                            .nlargest(contact_limit)
-                            .index
-                        )
-
-                        result_df[
-                            "retention_priority"
-                        ] = "Standard"
-
-                        result_df.loc[
-                            priority_indexes,
-                            "retention_priority",
-                        ] = "Top 20%"
-
-                        result_df = result_df.sort_values(
-                            "churn_probability",
-                            ascending=False,
-                            kind="stable",
-                        )
-
-                        metric_one, metric_two, metric_three = (
-                            st.columns(3)
-                        )
-
-                        metric_one.metric(
-                            "Scored customers",
-                            f"{len(result_df):,}",
-                        )
-
-                        metric_two.metric(
-                            "Predicted churn",
-                            int(
-                                result_df[
-                                    "predicted_churn"
-                                ].sum()
-                            ),
-                        )
-
-                        metric_three.metric(
-                            "Top 20% priority",
-                            contact_limit,
-                        )
-
-                        st.caption(
-                            "Priority is assigned by probability ranking, "
-                            "independently of the classification threshold."
-                        )
-
-                        st.dataframe(
-                            result_df.head(50),
-                            width="stretch",
-                        )
-
-                        csv_result = result_df.to_csv(
-                            index=False
-                        ).encode("utf-8")
-
-                        st.download_button(
-                            "Download scoring results",
-                            data=csv_result,
-                            file_name=(
-                                "retainai_scoring_results.csv"
-                            ),
-                            mime="text/csv",
-                        )
-
-                    except RetainAIAPIError as error:
-                        st.error(str(error))
-
-                    except Exception as error:
-                        st.error(
-                            "Batch scoring failed: "
-                            f"{error}"
-                        )
+            except Exception as error:
+                st.error(
+                    "Batch scoring failed: "
+                    f"{error}"
+                )
 
 
 with info_tab:
