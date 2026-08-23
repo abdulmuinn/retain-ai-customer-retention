@@ -9,30 +9,69 @@
 [![RetainAI CI](https://github.com/abdulmuinn/retain-ai-customer-retention/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulmuinn/retain-ai-customer-retention/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Application-brightgreen)](https://retainai-customer-retention.streamlit.app)
 
-### Application Preview
+## RetainAI in Action
 
-![RetainAI Live Demo](docs/images/retainai-live-demo.png)
+> An end-to-end customer retention intelligence system — from churn
+> prediction to actionable retention prioritization.
 
-RetainAI is an end-to-end machine learning system that predicts customer
-churn risk and helps retention teams prioritize the customers who should
-be contacted first.
+[**🚀 Open Live Demo**](https://retainai-customer-retention.streamlit.app)
 
-The project goes beyond model training by delivering a complete
-production-oriented workflow:
+### 1. Load Customer Data
 
-- Reproducible machine learning pipeline
-- Business-oriented model evaluation
-- Individual and batch customer scoring
-- Input validation
-- Model explainability
-- FastAPI prediction service
-- Streamlit dashboard
-- Automated tests
-- Dockerized multi-service deployment
-- Versioned model artifact distribution
-- SHA-256 model integrity verification
+Use the built-in demo or upload customer data for batch churn scoring.
+
+![RetainAI Batch Scoring Data Source](docs/images/retainai-batch-executive-summary1.png)
+
+### 2. Identify High-Risk Customers
+
+RetainAI scores customers, assigns risk segments, and identifies the
+highest-risk 20% for retention prioritization.
+
+![RetainAI Risk Distribution](docs/images/retainai-batch-executive-summary2.png)
+
+### 3. Turn Predictions into Retention Decisions
+
+The executive summary translates model predictions into actionable
+retention priorities, including the highest-risk customer, recommended
+outreach group, and detailed customer risk ranking.
+
+![RetainAI Executive Retention Summary](docs/images/retainai-batch-executive-summary3.png)
 
 ---
+
+## At a Glance
+
+| | |
+|---|---|
+| **Business Goal** | Prioritize customers most likely to churn |
+| **Operational Constraint** | Retention team can contact only 20% of customers |
+| **Champion Model** | Logistic Regression |
+| **Test ROC-AUC** | 84.49% |
+| **Recall@20%** | 51.60% |
+| **Precision@20%** | 68.40% |
+| **Lift@20%** | 2.57× |
+| **Deployment** | Streamlit Cloud + FastAPI/Docker architecture |
+| **Quality Assurance** | Pytest + GitHub Actions CI |
+| **Model Distribution** | Versioned GitHub Release + SHA-256 verification |
+
+### What RetainAI Delivers
+
+**From raw customer data to an actionable retention priority list.**
+
+```text
+Customer Data
+      ↓
+Validated ML Pipeline
+      ↓
+Churn Probability
+      ↓
+Risk Segmentation
+      ↓
+Top 20% Priority Group
+      ↓
+Retention Outreach Decision
+```
+
 
 ## Live Demo
 
@@ -50,6 +89,7 @@ Streamlit Community Cloud
 Direct Prediction Client
    ↓
 Verified Scikit-learn Model
+```
 
 The model artifact is downloaded from GitHub Releases and verified using
 its SHA-256 checksum before being loaded.
@@ -59,6 +99,7 @@ Docker Compose deployment for production-oriented local execution.
 
 The public demo may take a few moments to start after a period of
 inactivity.
+
 ---
 
 ## Business Problem
