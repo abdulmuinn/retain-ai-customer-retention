@@ -1,4 +1,4 @@
-"""Download dan verifikasi model artifact RetainAI."""
+"""Download and verify the RetainAI model artifact."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ EXPECTED_SHA256 = os.getenv(
 def calculate_sha256(
     file_path: Path,
 ) -> str:
-    """Menghitung checksum SHA-256 sebuah file."""
+    """Calculate the SHA-256 checksum of a file."""
 
     sha256 = hashlib.sha256()
 
@@ -64,7 +64,7 @@ def calculate_sha256(
 def verify_model(
     file_path: Path,
 ) -> bool:
-    """Memeriksa apakah checksum model sesuai."""
+    """Check whether the model checksum matches the expected value."""
 
     actual_sha256 = calculate_sha256(
         file_path
@@ -77,7 +77,7 @@ def verify_model(
 
 
 def download_model() -> None:
-    """Mengunduh model apabila belum tersedia atau tidak valid."""
+    """Download the model if it is missing or invalid."""
 
     MODEL_DIRECTORY.mkdir(
         parents=True,
@@ -87,14 +87,14 @@ def download_model() -> None:
     if MODEL_PATH.exists():
         if verify_model(MODEL_PATH):
             print(
-                "Model sudah tersedia dan checksum valid:"
+                "Model is already available and the checksum is valid:"
             )
             print(MODEL_PATH)
             return
 
         print(
-            "Checksum model lokal tidak valid. "
-            "Model akan diunduh ulang."
+            "Local model checksum is invalid. "
+            "The model will be downloaded again."
         )
 
     temporary_path = MODEL_PATH.with_suffix(
@@ -137,7 +137,7 @@ def download_model() -> None:
         )
 
         raise RuntimeError(
-            "Model gagal diunduh dari GitHub Release."
+            "Failed to download the model from the GitHub Release."
         ) from error
 
     actual_sha256 = calculate_sha256(
@@ -150,7 +150,7 @@ def download_model() -> None:
         )
 
         raise RuntimeError(
-            "Checksum model tidak sesuai.\n"
+            "Model checksum does not match.\n"
             f"Expected: {EXPECTED_SHA256}\n"
             f"Actual  : {actual_sha256}"
         )
@@ -160,7 +160,7 @@ def download_model() -> None:
     )
 
     print(
-        "Model berhasil diunduh dan diverifikasi:"
+        "Model downloaded and verified successfully:"
     )
     print(MODEL_PATH)
 
