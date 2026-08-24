@@ -523,7 +523,7 @@ Expected output:
 
 ```text
 Downloading model version: v1.0.0
-Model berhasil diunduh dan diverifikasi:
+Model downloaded and verified successfully:
 .../models/retainai_logistic_regression.joblib
 ```
 
@@ -658,7 +658,6 @@ retain-ai-customer-retention/
 │   ├── direct_client.py
 │   ├── requirements.txt
 │   └── streamlit_app.py
-├── render.yaml  # optional Render deployment configuration
 ├── data/
 │   ├── interim/
 │   ├── processed/
